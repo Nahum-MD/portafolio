@@ -18,9 +18,7 @@ const mono = IBM_Plex_Mono({
   display: "swap",
 });
 
-// Solo existen /es y /en; cualquier otro valor de [lang] es 404
-export const dynamicParams = false;
-
+// Genera /es y /en como HTML estático al compilar
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
