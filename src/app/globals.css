@@ -165,3 +165,21 @@ a:hover {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==========================================================
+   Layout de página
+   ========================================================== */
+
+body {
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+/* El <main> recibe foco desde "Saltar al contenido"; no necesita contorno */
+main:focus {
+  outline: none;
+}

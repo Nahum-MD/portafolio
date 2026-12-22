@@ -1,0 +1,25 @@
+.footer {
+  background: var(--color-inverse-bg);
+  color: var(--color-inverse-muted);
+}
+
+.inner {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: var(--space-5) var(--gutter) var(--space-6);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  border-top: 1px solid var(--color-inverse-rule);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+}
+
+.inner a {
+  color: var(--color-inverse-accent);
+}
+
+.inner a:hover {
+  color: var(--color-inverse-ink);
+}

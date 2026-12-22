@@ -43,13 +43,13 @@ export default async function HomePage({ params }: Props) {
   const t = copy[lang];
 
   return (
-    <main className={styles.main}>
+    <div className={styles.page}>
       <p className={styles.meta}>{t.meta}</p>
       <h1 className={styles.title}>{t.title}</h1>
       <p className={styles.body}>{t.body}</p>
       <Link href={t.switchHref} hrefLang={t.switchLang} lang={t.switchLang}>
         {t.switchLabel}
       </Link>
-    </main>
+    </div>
   );
 }

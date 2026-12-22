@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { IBM_Plex_Mono, Schibsted_Grotesk } from "next/font/google";
+import { SiteFooter } from "@/components/site-footer/site-footer";
+import { SiteHeader } from "@/components/site-header/site-header";
 import { isLocale, locales } from "@/i18n/config";
+import { getDictionary } from "@/i18n/dictionaries";
 import "../globals.css";
 
 const sans = Schibsted_Grotesk({
@@ -23,9 +26,21 @@ export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
 
-export const metadata: Metadata = {
-  title: "Nahum Mendoza · Desarrollador front-end",
+type MetadataProps = {
+  params: Promise<{ lang: string }>;
 };
+
+export async function generateMetadata({ params }: MetadataProps): Promise<Metadata> {
+  const { lang } = await params;
+  if (!isLocale(lang)) return {};
+
+  const { meta } = getDictionary(lang);
+
+  return {
+    title: meta.title,
+    description: meta.description,
+  };
+}
 
 type Props = Readonly<{
   children: ReactNode;
@@ -39,7 +54,13 @@ export default async function RootLayout({ children, params }: Props) {
 
   return (
     <html lang={lang} className={`${sans.variable} ${mono.variable}`}>
-      <body>{children}</body>
+      <body>
+        <SiteHeader lang={lang} />
+        <main id="contenido" tabIndex={-1}>
+          {children}
+        </main>
+        <SiteFooter lang={lang} />
+      </body>
     </html>
   );
 }
