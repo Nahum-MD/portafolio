@@ -30,7 +30,7 @@
   --text-lg: 1.25rem;     /* 20px: entradillas */
   --text-xl: 1.75rem;     /* 28px */
   --text-2xl: 2.75rem;    /* 44px: títulos de sección */
-  --text-display: clamp(2.75rem, 6.2vw, 5.5rem); /* 44–88px: hero */
+  --text-display: clamp(2.5rem, 5.6vw, 4.75rem); /* 40–76px: hero */
 
   --leading-tight: 1.05;
   --leading-snug: 1.2;

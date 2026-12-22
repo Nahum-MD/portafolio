@@ -1,38 +1,43 @@
 .hero {
   max-width: var(--content-max);
   margin-inline: auto;
-  padding: clamp(4rem, 10vw, 7rem) var(--gutter) clamp(3rem, 8vw, 6rem);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-8);
+  padding: clamp(3rem, 7vw, 5rem) var(--gutter) clamp(3rem, 8vw, 6rem);
 }
 
-/* ---------- Texto principal ---------- */
-
-.intro {
-  flex: 2 1 34rem;
-  min-width: 0;
-}
+/* ---------- Encabezado del hero: ocupa todo el ancho ---------- */
 
 .meta {
-  margin-bottom: var(--space-6);
+  margin-bottom: var(--space-5);
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   color: var(--color-ink-muted);
 }
 
 .title {
-  max-width: 13em;
-  margin-bottom: var(--space-6);
+  max-width: 15em;
+  margin-bottom: var(--space-7);
   font-size: var(--text-display);
   line-height: var(--leading-tight);
   letter-spacing: var(--tracking-display);
 }
 
+/* ---------- Dos columnas: texto y ficha ---------- */
+
+.body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--space-7) var(--space-8);
+}
+
+.intro {
+  flex: 2 1 30rem;
+  min-width: 0;
+}
+
 .lead {
   max-width: 36em;
-  margin-bottom: var(--space-7);
+  margin-bottom: var(--space-6);
   font-size: var(--text-lg);
   color: var(--color-ink-soft);
 }

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { site } from "@/lib/site";
 import { LanguageSwitch } from "./language-switch";
 import styles from "./site-header.module.css";
 
@@ -30,10 +31,10 @@ export function SiteHeader({ lang }: Props) {
       <header className={styles.header}>
         <div className={styles.inner}>
           <Link href={`/${lang}`} className={styles.home}>
-            Nahum Mendoza
+            {site.name}
           </Link>
 
-          <nav aria-label={t.nav.label}>
+          <nav aria-label={t.nav.label} className={styles.nav}>
             <ul className={styles.list}>
               {links.map((link) => (
                 <li key={link.href}>
@@ -42,24 +43,25 @@ export function SiteHeader({ lang }: Props) {
                   </Link>
                 </li>
               ))}
-              <li>
-                <Suspense
-                  fallback={
-                    <Link
-                      href={`/${otherLocale}`}
-                      hrefLang={otherLocale}
-                      lang={otherLocale}
-                      className={styles.language}
-                    >
-                      {otherLanguageName}
-                    </Link>
-                  }
-                >
-                  <LanguageSwitch targetLocale={otherLocale} label={otherLanguageName} />
-                </Suspense>
-              </li>
             </ul>
           </nav>
+
+          <div className={styles.languageSlot}>
+            <Suspense
+              fallback={
+                <Link
+                  href={`/${otherLocale}`}
+                  hrefLang={otherLocale}
+                  lang={otherLocale}
+                  className={styles.language}
+                >
+                  {otherLanguageName}
+                </Link>
+              }
+            >
+              <LanguageSwitch targetLocale={otherLocale} label={otherLanguageName} />
+            </Suspense>
+          </div>
         </div>
       </header>
     </>
