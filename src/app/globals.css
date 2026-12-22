@@ -1,49 +1,167 @@
+/* ==========================================================
+   Tokens de diseño
+   ========================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Color: papel, tinta y un solo acento */
+  --color-paper: #f1f0ec;
+  --color-paper-sunken: #e4e2db;
+  --color-ink: #16161a;
+  --color-ink-soft: #3a3b40;
+  --color-ink-muted: #55565c;
+  --color-rule: #d3d1c9;
+  --color-accent: #1f3fd1;
+
+  /* Color: sección invertida (contacto y pie) */
+  --color-inverse-bg: #16161a;
+  --color-inverse-ink: #f1f0ec;
+  --color-inverse-soft: #c9c7c0;
+  --color-inverse-muted: #a3a19a;
+  --color-inverse-rule: #34353b;
+  --color-inverse-accent: #b4c0ff;
+
+  /* Tipografía: next/font define --font-schibsted y --font-plex-mono */
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+
+  --text-xs: 0.8125rem;   /* 13px: datos en mono */
+  --text-sm: 0.9375rem;   /* 15px */
+  --text-base: 1.0625rem; /* 17px: texto */
+  --text-lg: 1.25rem;     /* 20px: entradillas */
+  --text-xl: 1.75rem;     /* 28px */
+  --text-2xl: 2.75rem;    /* 44px: títulos de sección */
+  --text-display: clamp(2.75rem, 6.2vw, 5.5rem); /* 44–88px: hero */
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.2;
+  --leading-body: 1.55;
+  --tracking-tight: -0.025em;
+  --tracking-display: -0.035em;
+
+  /* Espaciado (base de 4px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 7rem;
+
+  /* Layout */
+  --content-max: 75rem; /* 1200px */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: 4px;
+  --rule: 1px solid var(--color-rule);
+  --rule-strong: 1px solid var(--color-ink);
+
+  /* Movimiento */
+  --duration: 180ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ==========================================================
+   Base
+   ========================================================== */
 
-html {
-  height: 100%;
-}
-
-html,
-body {
-  max-width: 100vw;
-  overflow-x: hidden;
-}
-
-body {
-  min-height: 100%;
-  display: flex;
-  flex-direction: column;
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 * {
-  box-sizing: border-box;
-  padding: 0;
   margin: 0;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
-@media (prefers-color-scheme: dark) {
+@media (prefers-reduced-motion: no-preference) {
   html {
-    color-scheme: dark;
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100svh;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--leading-snug);
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color var(--duration) var(--ease);
+}
+
+a:hover {
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-paper);
+}
+
+/* Oculta visualmente sin ocultar a lectores de pantalla */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Respeta la preferencia de movimiento reducido en todo el sitio */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
