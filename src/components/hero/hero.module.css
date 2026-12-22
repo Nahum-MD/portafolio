@@ -1,0 +1,118 @@
+.hero {
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding: clamp(4rem, 10vw, 7rem) var(--gutter) clamp(3rem, 8vw, 6rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--space-8);
+}
+
+/* ---------- Texto principal ---------- */
+
+.intro {
+  flex: 2 1 34rem;
+  min-width: 0;
+}
+
+.meta {
+  margin-bottom: var(--space-6);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.title {
+  max-width: 13em;
+  margin-bottom: var(--space-6);
+  font-size: var(--text-display);
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+}
+
+.lead {
+  max-width: 36em;
+  margin-bottom: var(--space-7);
+  font-size: var(--text-lg);
+  color: var(--color-ink-soft);
+}
+
+/* ---------- Acciones ---------- */
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-5);
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 var(--space-5);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.primary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+}
+
+.primary:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-paper);
+}
+
+.secondary {
+  background: transparent;
+  color: var(--color-ink);
+}
+
+.secondary:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+}
+
+/* ---------- Ficha técnica ---------- */
+
+.facts {
+  flex: 1 1 17.5rem;
+  min-width: 0;
+  border-top: var(--rule-strong);
+  font-size: var(--text-sm);
+}
+
+.fact {
+  display: flex;
+  gap: var(--space-4);
+  padding-block: var(--space-3);
+  border-bottom: var(--rule);
+}
+
+.term {
+  flex: 0 0 6.5rem;
+  padding-top: 0.125rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.detail {
+  margin: 0;
+}
